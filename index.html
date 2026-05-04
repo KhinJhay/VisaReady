@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+    <title>VisaReady — Know Before You Go</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">VisaReady <span class="logo-stamp">TRAVEL INTEL</span></div>
+    <div class="nav-r">
+        <button class="settings-ico" onclick="openSettings()">⚙</button>
+        <a href="https://www.linkedin.com/in/" target="_blank" class="connect-btn">Connect With Me</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="hero-stamp">🗺 Visa Intelligence System · 195 Countries</div>
+    <h1>Know Before<br>You <em>Go.</em></h1>
+    <p>Instant visa requirements, processing times, costs and document checklists for any passport — destination combination on earth.</p>
+</div>
+
+<div class="search-card">
+    <div class="sc-inner">
+        <span class="sc-label">🌍 Check Your Route</span>
+        <div class="country-selects">
+            <div class="country-select-wrap">
+                <span class="country-select-label">Your Passport</span>
+                <select class="country-select" id="fromCountry"></select>
+            </div>
+            <button class="swap-btn" onclick="swapCountries()" title="Swap countries">⇄</button>
+            <div class="country-select-wrap">
+                <span class="country-select-label">Destination</span>
+                <select class="country-select" id="toCountry"></select>
+            </div>
+        </div>
+        <button class="check-btn" onclick="checkVisa()">Check Visa Requirements</button>
+    </div>
+</div>
+
+<div class="results" id="results">
+    <div id="verdictBanner"></div>
+    <div class="info-grid" id="infoGrid"></div>
+    <div class="checklist-panel">
+        <div class="checklist-title">📋 Document Checklist</div>
+        <div class="checklist-items" id="checklistItems"></div>
+        <div class="checklist-progress"><div class="checklist-bar" id="checklistBar"></div></div>
+    </div>
+    <div class="tips-panel">
+        <div class="tips-title">💡 Insider Tips</div>
+        <div id="tipsList"></div>
+    </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="settings-bg" id="settingsBg" onclick="closeSettingsOutside(event)">
+    <div class="settings-box">
+        <div class="settings-header"><h2>⚙ Settings</h2><button class="settings-close" onclick="closeSettings()">✕</button></div>
+        <div class="setting-row"><div><div class="setting-label">Dark Mode</div><div class="setting-sub">Night-friendly dark background</div></div><button class="toggle" id="themeToggle" onclick="toggleTheme()"></button></div>
+        <div class="setting-row"><div><div class="setting-label">Default Passport</div><div class="setting-sub">Pre-select your country</div></div><select class="drawer-select" id="defaultPassport" onchange="setDefault()"><option value="">None</option></select></div>
+        <div class="setting-row"><div><div class="setting-label">Show Cost in USD</div><div class="setting-sub">Convert all fees to dollars</div></div><button class="toggle on" id="usdToggle" onclick="this.classList.toggle('on')"></button></div>
+        <div class="setting-row"><div><div class="setting-label">Show Tips Section</div><div class="setting-sub">Display travel insider tips</div></div><button class="toggle on" id="tipsToggle" onclick="this.classList.toggle('on')"></button></div>
+    </div>
+</div>
+
+<footer>VisaReady · Always verify with official embassy websites · Data is for reference only</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
